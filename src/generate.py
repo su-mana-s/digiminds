@@ -1,4 +1,3 @@
-from huggingface_hub import login
 
 from __future__ import annotations
 from tqdm.auto import tqdm
@@ -8,6 +7,7 @@ from pathlib import Path
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from wandb import login
 
 MODEL = "Qwen/Qwen2.5-7B-Instruct"
 TEMPERATURE = 0.9
@@ -15,6 +15,16 @@ TOP_P = 0.9
 MAX_NEW_TOKENS = 400
 BATCH_SIZE = 16               # raise if VRAM allows; lower to 8 on OOM
 PER_GPU_MEM = "13GiB"         # cap per card so layers spread across both T4s
+
+# try:
+#     from kaggle_secrets import UserSecretsClient
+#     from huggingface_hub import login
+#     secrets = UserSecretsClient()
+#     token = secrets.get_secret("digiminds")
+#     print("Token loaded:", bool(token))
+#     login(token=token)
+# except Exception:
+#     print("WARNING: no HF_TOKEN (Kaggle Secret or env); gated")
 
 GENERATION_SYSTEM = (
     "You are writing short literary fiction for an interpretability research "

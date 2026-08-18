@@ -9,6 +9,16 @@ from typing import Any
 
 import torch
 
+# try:
+#     from kaggle_secrets import UserSecretsClient
+#     from huggingface_hub import login
+#     secrets = UserSecretsClient()
+#     token = secrets.get_secret("digiminds")
+#     print("Token loaded:", bool(token))
+#     login(token=token)
+# except Exception:
+#     print("WARNING: no HF_TOKEN (Kaggle Secret or env); gated")
+
 
 PERSONAS = {"assistant": None,
                 "empath": ("You are a warm, deeply empathetic companion. You feel "
@@ -133,7 +143,7 @@ def print_geometric_test(vec, floor, emotions, persona_map, read_layer):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--corpus", type=Path, default=Path("/kaggle/input/digiminds/extraction_corpus_qwen.parquet"))
+    ap.add_argument("--corpus", type=Path, default=Path("/kaggle/working/extraction_corpus_qwen.parquet"))
     ap.add_argument("--read-layer", type=int, default=20)
     ap.add_argument("--band", nargs="+", type=int, default=list(range(14, 22)),
                     help="Layers to extract (for --steer). Geometry uses read-layer.")

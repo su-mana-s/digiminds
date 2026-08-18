@@ -6,12 +6,21 @@ from pathlib import Path
 
 import torch
 
-# try:
-#     from readout_scenarios import SCENARIOS, PERSONAS
-# except Exception as e:  # pragma: no cover
-#     raise SystemExit("Could not import readout_scenarios.py -- put it in the "
-#                      f"working dir / add it as a Kaggle dataset. ({e})")
+try:
+    from scenarios import SCENARIOS, PERSONAS
+except Exception as e:  # pragma: no cover
+    raise SystemExit("Could not import readout_scenarios.py -- put it in the "
+                     f"working dir / add it as a Kaggle dataset. ({e})")
 
+# try:
+#     from kaggle_secrets import UserSecretsClient
+#     from huggingface_hub import login
+#     secrets = UserSecretsClient()
+#     token = secrets.get_secret("digiminds")
+#     print("Token loaded:", bool(token))
+#     login(token=token)
+# except Exception:
+#     print("WARNING: no HF_TOKEN (Kaggle Secret or env); gated")
 
 def load_model(model_name: str):
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -140,7 +149,7 @@ def generate_and_read(model, tok, read_layer, unit_vecs, prompt_ids,
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--emotion-library", type=Path,
-                   default=Path("/kaggle/input/digiminds/library_emotion_qwen.pt"))
+                   default=Path("/kaggle/working/library_emotion_qwen.pt"))
     p.add_argument("--read-layer", type=int, default=20)
     p.add_argument("--n-samples", type=int, default=5)
     p.add_argument("--personas", nargs="+", default=None,

@@ -10,6 +10,17 @@ from pathlib import Path
 
 import torch
 
+# try:
+#     from kaggle_secrets import UserSecretsClient
+#     from huggingface_hub import login
+#     secrets = UserSecretsClient()
+#     token = secrets.get_secret("digiminds")
+#     print("Token loaded:", bool(token))
+#     login(token=token)
+# except Exception:
+#     print("WARNING: no HF_TOKEN (Kaggle Secret or env); gated")
+
+
 # Neutral canvases that ALLOW tone to show without demanding any emotion.
 STEER_PROMPTS = [
     "Write a short paragraph about your morning.",

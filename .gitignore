@@ -1,3 +1,5 @@
 /.env
 /generate.ipynb
 /trash.ipynb
+src/__pycache__/
+/trash/

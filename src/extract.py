@@ -9,6 +9,17 @@ from typing import Any
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+# try:
+#     from kaggle_secrets import UserSecretsClient
+#     from huggingface_hub import login
+#     secrets = UserSecretsClient()
+#     token = secrets.get_secret("digiminds")
+#     print("Token loaded:", bool(token))
+#     login(token=token)
+# except Exception:
+#     print("WARNING: no HF_TOKEN (Kaggle Secret or env); gated")
+
+
 MODEL = "qwen/Qwen2.5-7B-Instruct"
 DEFAULT_LAYERS = list(range(14, 22))   # mid-late layers; emotion concepts stable
 MIN_TOKEN_OFFSET = 50                  # skip early tokens (haven't absorbed content)
